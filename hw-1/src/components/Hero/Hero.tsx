@@ -10,7 +10,7 @@ export const Hero = () => {
 
                 <div className="overlay-txt">
                     <div className="cta-bar">
-                        <h2>Doordash</h2>
+                        <h2>DoorDash</h2>
                         <div className="cta-btns">
                             <button id='sign-in-btn'>Sign In</button>
                             <button id='sign-up-btn'>Sign Up</button>

@@ -1,6 +1,7 @@
-/* .cta-one-container {
-    border: 2px solid black;
-} */
+.cta-one-container {
+    margin: 5% 8%;
+    padding: 3%;
+}
 
 .cta-one-top {
     width: 100%;
@@ -9,6 +10,7 @@
     flex-direction: row;
     justify-content: space-around;
     align-items: center;
+    gap: 24px;
 }
 
 #cta-one-card {

@@ -3,7 +3,7 @@ import './CtaTwo.css'
 export const CtaTwo = () => {
     return (
         <>
-            <div className="cta-two">
+            <div className="cta-two-container">
                 <div className="cta-top">
                     <div id="info-left">
                         <h2>Everything you crave, delivered.</h2>
@@ -12,14 +12,14 @@ export const CtaTwo = () => {
                         <button>Find restaurants</button>
                     </div>
                     <div id="img-right">
-                        <img src="" alt="" />
+                        <img src="src/assets/ella-olsson-mmnKI8kMxpc-unsplash.jpg" alt="plate of salmon" />
                     </div>
                 </div>
 
 
                 <div className="cta-bottom">
                     <div id="img-left">
-                        <img src="" alt="" />
+                        <img src="src/assets/thought-catalog-9aOswReDKPo-unsplash.jpg" alt="avocado" />
                     </div>
                     <div id="info-right">
                         <h2>DashPass is delivery for less</h2>
@@ -54,7 +54,7 @@ export const CtaFour = () => {
     return (
         <>
             <h2>Unlocking opportunity for Dashers and business</h2>
-            <div className="cta-four">
+            <div className="cta-four-container">
 
                 <div className="cta-top">
                     <div id="info-left">
