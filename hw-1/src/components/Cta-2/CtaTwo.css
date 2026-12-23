@@ -1,10 +1,9 @@
 .cta-two-container {
-    height: 140vh;
+    height: 120vh;
     display: flex;
     flex-direction: column;
-    justify-content: space-around;
     align-items: center;
-    margin-bottom: 20%;
+    margin-bottom: 10%;
 
 }
 
@@ -18,36 +17,37 @@
 
 .cta-top,
 .cta-bottom {
-    width: 80%;
+    width: 100%;
+    height: 60vh;
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
     align-items: center;
-
+    gap: 3%;
 }
 
-/* left container */
+.cta-bottom {
+    background-color: var(--secondary-color);
+}
 
 #info-left {
     height: 40vh;
-    width: 35%;
+    width: 22%;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
     gap: 8px;
 }
 
-/* right container */
+
 
 #info-right {
     height: 40vh;
-    width: 35%;
+    width: 22%;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
     gap: 8px;
 }
 
@@ -56,8 +56,8 @@
 
 #img-right,
 #img-left {
-    width: 750px;
-    height: 750px;
+    width: 700px;
+    height: 700px;
     display: flex;
     justify-content: center;
     align-items: center;

@@ -66,14 +66,32 @@
 .hero-container {
     flex: 1;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
 }
 
 .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     width: 100%;
-    max-width: 600px;
+    /* max-width: 600px; */
     padding: 20px;
     box-sizing: border-box;
+}
+
+.hero h2 {
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 2.3rem;
+}
+
+.hero p {
+    font-size: 12px;
 }

@@ -10,7 +10,7 @@ export const Hero = () => {
 
                 <div className="overlay-txt">
                     <div className="cta-bar">
-                        <h2>DoorDash</h2>
+                        <h2>DOORDASH</h2>
                         <div className="cta-btns">
                             <button id='sign-in-btn'>Sign In</button>
                             <button id='sign-up-btn'>Sign Up</button>
@@ -19,19 +19,21 @@ export const Hero = () => {
 
                     <div className="hero-container">
                         <div className="hero">
-                            <h2>Doordash</h2>
-                            <h1>$0 Delivery fee on first order</h1>
+                            <h2>DOORDASH</h2>
+                            <h1>0$ DELIVERY FEE ON FIRST ORDER</h1>
                             <p>Other fees apply</p>
-                            <div className="search-container">
-                                <input type="search" id='search-input' placeholder='Enter delivery address' aria-label='Search' />
-                                <button type='button' id='search-btn'><FontAwesomeIcon icon={faArrowRight} /></button>
-                                <div>
-                                    <button>Sign in for saved address</button>
-                                    <button>Use current location</button>
-                                </div>
-                            </div>
-
                         </div>
+
+
+                        <div className="search-container">
+                            <input type="search" id='search-input' placeholder='Enter delivery address' aria-label='Search' />
+                            <button type='button' id='search-btn'><FontAwesomeIcon icon={faArrowRight} /></button>
+                            <div>
+                                <button>Sign in for saved address</button>
+                                <button>Use current location</button>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
