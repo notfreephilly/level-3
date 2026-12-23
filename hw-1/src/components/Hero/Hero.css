@@ -33,6 +33,23 @@
     gap: 12px;
 }
 
+#sign-in-btn {
+    background-color: var(--primary-btn);
+    color: white;
+    font-weight: bolder;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 16px;
+}
+
+#sign-up-btn {
+    background-color: white;
+    font-weight: bolder;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 16px;
+}
+
 
 .hero-container {
     flex: 1;
