@@ -1,7 +1,7 @@
 
 import { products } from "./data/products";
 import { ProductGrid } from "./components/ProductGrid";
-import { Navbar } from "./components/Navar";
+import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 
 function App() {
