@@ -19,6 +19,10 @@ function App() {
     return product.category.toLowerCase() === "furniture"
   })
 
+  const filteredLuxury = products.filter((product) => {
+    return product.price > 5000
+  })
+
 
   return (
     <>
@@ -28,6 +32,7 @@ function App() {
         <ProductSection title="Deals Under $20" products={filteredDeals} />
         <ProductSection title="Top Rated" products={filteredTopRated} />
         <ProductSection title="Furniture" products={filteredFurniture} />
+        <ProductSection title="Luxury (over $5,000)" products={filteredLuxury} />
         <Footer name="SummitGear Market" />
       </main>
 
