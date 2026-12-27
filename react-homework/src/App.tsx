@@ -1,18 +1,33 @@
 
 import { products } from "./data/products";
-import { ProductGrid } from "./components/ProductGrid";
+// import { ProductGrid } from "./components/ProductGrid";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
+import { ProductSection } from './components/ProductSection';
 
 function App() {
+  // filtered arrays
+  const filteredDeals = products.filter((product) => {
+    return product.price < 20
+  })
 
+  const filteredTopRated = products.filter((product) => {
+    return product.stock > 0 && product.rating >= 4.5
+  })
+
+  const filteredFurniture = products.filter((product) => {
+    return product.category.toLowerCase() === "furniture"
+  })
 
 
   return (
     <>
       <main className="min-h-screen bg-gray-50 p-8 antialiased">
         <Navbar />
-        <ProductGrid products={products} />
+        {/* <ProductGrid products={products} /> */}
+        <ProductSection title="Deals Under $20" products={filteredDeals} />
+        <ProductSection title="Top Rated" products={filteredTopRated} />
+        <ProductSection title="Furniture" products={filteredFurniture} />
         <Footer name="SummitGear Market" />
       </main>
 
