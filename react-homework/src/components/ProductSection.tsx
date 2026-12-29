@@ -1,0 +1,19 @@
+import type { Product } from "../types/product"
+import { ProductGrid } from "./ProductGrid"
+
+export const ProductSection = ({ products, title }: { products: Product[], title: String }) => {
+
+    return (
+        <div className="flex flex-col mt-8">
+            <div>
+                <h1 className="text-[1.4rem] font-extrabold">{title}</h1>
+            </div>
+
+            <div>
+                <ProductGrid products={products} />
+            </div>
+
+
+        </div>
+    )
+}
