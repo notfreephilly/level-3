@@ -10,7 +10,11 @@ import { SearchBar } from "./components/SearchBar";
 import { EmptyState } from "./components/EmptyState";
 
 function App() {
+  // hook for search bar
   const [text, setText] = useState("")
+
+  // hook for theme toggle / using a union type
+  const [theme, setTheme] = useState<"light" | "dark">("light")
 
   // filtered arrays
   // const filteredDeals = products.filter((product) => {
@@ -45,9 +49,12 @@ function App() {
   const groupedProducts = groupByCategory(filteredProducts)
 
   return (
-    <>
-      <main className="min-h-screen bg-gray-50 p-8 antialiased">
-        <Navbar />
+    <div className={theme === "dark" ? "dark" : ""}>
+      <main className="min-h-screen bg-gray-50 dark:bg-gray-900 dark:text-gray-100 p-8 antialiased">
+        <Navbar
+          theme={theme}
+          setTheme={setTheme}
+        />
         <StatsBar products={products} />
 
         <SearchBar
@@ -76,7 +83,7 @@ function App() {
       </main>
 
 
-    </>
+    </div>
 
   );
 }
