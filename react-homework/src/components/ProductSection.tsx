@@ -1,7 +1,7 @@
 import type { Product } from "../types/product"
 import { ProductGrid } from "./ProductGrid"
 
-export const ProductSection = ({ products, title }: { products: Product[], title: String }) => {
+export const ProductSection = ({ products, title }: { products: Product[], title: string }) => {
 
     return (
         <div className="flex flex-col mt-8">
@@ -12,8 +12,6 @@ export const ProductSection = ({ products, title }: { products: Product[], title
             <div>
                 <ProductGrid products={products} />
             </div>
-
-
         </div>
     )
 }
