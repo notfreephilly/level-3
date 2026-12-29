@@ -10,7 +10,7 @@ export const Navbar = () => {
 
             <ul className="flex justify-center flex-wrap items-center sm:gap-3 md:gap-8">
                 {navLinks.map((link) => {
-                    return <li><a className="p-2 inline-block text-gray-700 font-semibold hover:text-gray-400" href={link.href}>{link.label}</a></li>
+                    return <li><a className="p-2 inline-block text-gray-700 font-semibold hover:text-gray-400" href={link.href} key={link.label}>{link.label}</a></li>
                 })}
             </ul>
         </nav>

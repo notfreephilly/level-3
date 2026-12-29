@@ -1,19 +1,17 @@
 import type { Product } from "../types/product"
 import { ProductGrid } from "./ProductGrid"
 
-export const ProductSection = ({ products, title }: { products: Product[], title: String }) => {
+export const ProductSection = ({ products, title }: { products: Product[], title: string }) => {
 
     return (
         <div className="flex flex-col mt-8">
             <div>
-                <h1 className="text-[1.4rem] font-extrabold">{title}</h1>
+                <h1 className="text-[1.4rem] font-extrabold">{title.charAt(0).toUpperCase() + title.slice(1)} <span className="text-lg font-medium">({products.length})</span></h1>
             </div>
 
             <div>
                 <ProductGrid products={products} />
             </div>
-
-
         </div>
     )
 }
