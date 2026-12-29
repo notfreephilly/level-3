@@ -1,4 +1,4 @@
-
+import type { ChangeEventHandler } from "react"
 
 
 /*
@@ -14,13 +14,12 @@
     - get the total of matching products
 */
 
-export const SearchBar = ({ value, setValue }: { value: string, setValue: (text: string) => void }) => {
+export const SearchBar = ({ value, setValue, totalCount, matchCount }: { value: string, setValue: (text: string) => void, totalCount: number, matchCount: number }) => {
 
 
-    const handleSearch = (event) => {
+    const handleSearch: ChangeEventHandler<HTMLInputElement> = (event) => {
         setValue(event.target.value)
     }
-
 
 
     return (
@@ -30,8 +29,9 @@ export const SearchBar = ({ value, setValue }: { value: string, setValue: (text:
                 type="text"
                 value={value}
                 onChange={handleSearch}
+                className="w-full m-2 p-3 bg-white font-semibold rounded-lg outline-green-400"
             />
-            <p>Showing x of x products</p>
+            <p className="ml-2 text-gray-600 font-semibold">Showing {matchCount} of {totalCount} products</p>
         </div>
     )
 }

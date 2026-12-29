@@ -7,6 +7,7 @@ import { ProductSection } from './components/ProductSection';
 import { StatsBar } from "./components/StatsBar";
 import groupByCategory from "./utils/groupByCategory";
 import { SearchBar } from "./components/SearchBar";
+import { EmptyState } from "./components/EmptyState";
 
 function App() {
   const [text, setText] = useState("")
@@ -28,7 +29,20 @@ function App() {
   //   return product.price > 5000
 
 
-  const groupedProducts = groupByCategory(products)
+  const totalProducts = products.length
+
+  const filteredProducts = products.filter((product) => {
+    const title = product.title
+
+    if (title.toLowerCase().includes(text.toLowerCase())) {
+      return product;
+    }
+  })
+
+
+
+
+  const groupedProducts = groupByCategory(filteredProducts)
 
   return (
     <>
@@ -36,12 +50,23 @@ function App() {
         <Navbar />
         <StatsBar products={products} />
 
-        <SearchBar value={text} setValue={setText} />
-        <h1 className="font-bold text-[1.8rem] mt-2">Shop by category</h1>
+        <SearchBar
+          value={text}
+          setValue={setText}
+          totalCount={totalProducts}
+          matchCount={filteredProducts.length}
+        />
 
-        {Object.entries(groupedProducts).map(([category, categoryProducts]) => {
-          return <ProductSection title={category} products={categoryProducts} key={category} />
-        })}
+        {filteredProducts.length === 0 ? (
+          <EmptyState message="No matches found" />
+        ) : (<>
+          <h1 className="font-bold text-[1.8rem] mt-2">Shop by category</h1>
+          {Object.entries(groupedProducts).map(([category, categoryProducts]) => {
+            return <ProductSection title={category} products={categoryProducts} key={category} />
+          })}
+        </>)}
+
+
         {/* <ProductGrid products={products} /> */}
         {/* // <ProductSection title="Deals Under $20" products={filteredDeals} />
         // <ProductSection title="Top Rated" products={filteredTopRated} />
