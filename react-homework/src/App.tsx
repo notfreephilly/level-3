@@ -1,4 +1,4 @@
-
+import { useState } from "react";
 import { products } from "./data/products";
 // import { ProductGrid } from "./components/ProductGrid";
 import { Navbar } from "./components/Navbar";
@@ -6,10 +6,10 @@ import { Footer } from "./components/Footer";
 import { ProductSection } from './components/ProductSection';
 import { StatsBar } from "./components/StatsBar";
 import groupByCategory from "./utils/groupByCategory";
+import { SearchBar } from "./components/SearchBar";
 
 function App() {
-
-
+  const [text, setText] = useState("")
 
   // filtered arrays
   // const filteredDeals = products.filter((product) => {
@@ -35,10 +35,12 @@ function App() {
       <main className="min-h-screen bg-gray-50 p-8 antialiased">
         <Navbar />
         <StatsBar products={products} />
+
+        <SearchBar value={text} setValue={setText} />
         <h1 className="font-bold text-[1.8rem] mt-2">Shop by category</h1>
 
         {Object.entries(groupedProducts).map(([category, categoryProducts]) => {
-          return <ProductSection title={category} products={categoryProducts} />
+          return <ProductSection title={category} products={categoryProducts} key={category} />
         })}
         {/* <ProductGrid products={products} /> */}
         {/* // <ProductSection title="Deals Under $20" products={filteredDeals} />
