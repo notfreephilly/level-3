@@ -26,32 +26,32 @@ function App() {
 
   // const filteredLuxury = products.filter((product) => {
   //   return product.price > 5000
-})
 
-const groupedProducts = groupByCategory(products)
 
-return (
-  <>
-    <main className="min-h-screen bg-gray-50 p-8 antialiased">
-      <Navbar />
-      <StatsBar products={products} />
-      <h1 className="font-bold text-[1.8rem] mt-2">Shop by category</h1>
+  const groupedProducts = groupByCategory(products)
 
-      {Object.entries(groupedProducts).map(([category, categoryProducts]) => {
-        return <ProductSection title={category} products={categoryProducts} />
-      })}
-      {/* <ProductGrid products={products} /> */}
-      {/* // <ProductSection title="Deals Under $20" products={filteredDeals} />
+  return (
+    <>
+      <main className="min-h-screen bg-gray-50 p-8 antialiased">
+        <Navbar />
+        <StatsBar products={products} />
+        <h1 className="font-bold text-[1.8rem] mt-2">Shop by category</h1>
+
+        {Object.entries(groupedProducts).map(([category, categoryProducts]) => {
+          return <ProductSection title={category} products={categoryProducts} />
+        })}
+        {/* <ProductGrid products={products} /> */}
+        {/* // <ProductSection title="Deals Under $20" products={filteredDeals} />
         // <ProductSection title="Top Rated" products={filteredTopRated} />
         // <ProductSection title="Furniture" products={filteredFurniture} />
         // <ProductSection title="Luxury (over $5,000)" products={filteredLuxury} /> */}
-      <Footer name="SummitGear Market" />
-    </main>
+        <Footer name="SummitGear Market" />
+      </main>
 
 
-  </>
+    </>
 
-);
+  );
 }
 
 export default App;
