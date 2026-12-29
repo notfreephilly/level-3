@@ -4,8 +4,12 @@ import { products } from "./data/products";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import { ProductSection } from './components/ProductSection';
+import { StatsBar } from "./components/StatsBar";
 
 function App() {
+
+
+
   // filtered arrays
   const filteredDeals = products.filter((product) => {
     return product.price < 20
@@ -28,6 +32,7 @@ function App() {
     <>
       <main className="min-h-screen bg-gray-50 p-8 antialiased">
         <Navbar />
+        <StatsBar products={products} />
         {/* <ProductGrid products={products} /> */}
         <ProductSection title="Deals Under $20" products={filteredDeals} />
         <ProductSection title="Top Rated" products={filteredTopRated} />
