@@ -1,6 +1,6 @@
 
 
-export const EmptyState = ({ message }: { message: String }) => {
+export const EmptyState = ({ message }: { message: string }) => {
     return (
 
         <div className="flex flex-col justify-center items-center border border-dashed border-gray-400 bg-white m-2 p-6">
