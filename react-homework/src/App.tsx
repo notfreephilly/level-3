@@ -16,6 +16,23 @@ function App() {
   // hook for theme toggle / using a union type
   const [theme, setTheme] = useState<"light" | "dark">("light")
 
+  // state for favorites
+  const [favorites, setFavorites] = useState<number[]>([])
+
+  // toggle favorites
+  const toggleFavorite = (id: number) => {
+    setFavorites((prev) => {
+      if (prev.includes(id)) {
+        return prev.filter((favoriteID) => id !== favoriteID)
+      }
+
+      return [...prev, id]
+    })
+  }
+
+
+
+
   // filtered arrays
   // const filteredDeals = products.filter((product) => {
   //   return product.price < 20
@@ -54,6 +71,7 @@ function App() {
         <Navbar
           theme={theme}
           setTheme={setTheme}
+          favoriteCount={favorites.length}
         />
         <StatsBar products={products} />
 
@@ -69,7 +87,7 @@ function App() {
         ) : (<>
           <h1 className="font-bold text-[1.8rem] mt-2">Shop by category</h1>
           {Object.entries(groupedProducts).map(([category, categoryProducts]) => {
-            return <ProductSection title={category} products={categoryProducts} key={category} />
+            return <ProductSection title={category} products={categoryProducts} key={category} favorites={favorites} toggleFavorite={toggleFavorite} />
           })}
         </>)}
 
