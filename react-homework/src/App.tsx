@@ -1,4 +1,4 @@
-
+import { useState } from "react";
 import { products } from "./data/products";
 // import { ProductGrid } from "./components/ProductGrid";
 import { Navbar } from "./components/Navbar";
@@ -6,10 +6,11 @@ import { Footer } from "./components/Footer";
 import { ProductSection } from './components/ProductSection';
 import { StatsBar } from "./components/StatsBar";
 import groupByCategory from "./utils/groupByCategory";
+import { SearchBar } from "./components/SearchBar";
+import { EmptyState } from "./components/EmptyState";
 
 function App() {
-
-
+  const [text, setText] = useState("")
 
   // filtered arrays
   // const filteredDeals = products.filter((product) => {
@@ -28,18 +29,44 @@ function App() {
   //   return product.price > 5000
 
 
-  const groupedProducts = groupByCategory(products)
+  const totalProducts = products.length
+
+  const filteredProducts = products.filter((product) => {
+    const title = product.title
+
+    if (title.toLowerCase().includes(text.toLowerCase())) {
+      return product;
+    }
+  })
+
+
+
+
+  const groupedProducts = groupByCategory(filteredProducts)
 
   return (
     <>
       <main className="min-h-screen bg-gray-50 p-8 antialiased">
         <Navbar />
         <StatsBar products={products} />
-        <h1 className="font-bold text-[1.8rem] mt-2">Shop by category</h1>
 
-        {Object.entries(groupedProducts).map(([category, categoryProducts]) => {
-          return <ProductSection title={category} products={categoryProducts} />
-        })}
+        <SearchBar
+          value={text}
+          setValue={setText}
+          totalCount={totalProducts}
+          matchCount={filteredProducts.length}
+        />
+
+        {filteredProducts.length === 0 ? (
+          <EmptyState message="No matches found" />
+        ) : (<>
+          <h1 className="font-bold text-[1.8rem] mt-2">Shop by category</h1>
+          {Object.entries(groupedProducts).map(([category, categoryProducts]) => {
+            return <ProductSection title={category} products={categoryProducts} key={category} />
+          })}
+        </>)}
+
+
         {/* <ProductGrid products={products} /> */}
         {/* // <ProductSection title="Deals Under $20" products={filteredDeals} />
         // <ProductSection title="Top Rated" products={filteredTopRated} />
