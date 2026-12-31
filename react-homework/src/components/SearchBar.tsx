@@ -29,7 +29,7 @@ export const SearchBar = ({ value, setValue, totalCount, matchCount }: { value: 
                 type="text"
                 value={value}
                 onChange={handleSearch}
-                className="w-full m-2 p-3 bg-white font-semibold rounded-lg outline-green-400"
+                className="w-full mt-4 mb-1 p-3 bg-white dark:bg-gray-700 dark:text-gray-400 font-semibold rounded-lg outline-green-400"
             />
             <p className="ml-2 text-gray-600 font-semibold">Showing {matchCount} of {totalCount} products</p>
         </div>

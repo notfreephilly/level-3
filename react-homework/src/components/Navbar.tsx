@@ -1,7 +1,18 @@
 
 
-export const Navbar = () => {
+export const Navbar = ({ theme, setTheme }: { theme: string, setTheme: (nextTheme: "light" | "dark") => void }) => {
     const navLinks = [{ label: "Shop", href: "/" }, { label: "Contact", href: "/" }, { label: "Favorites", href: "/" }, { label: "Cart", href: "/" },]
+
+    const toggleTheme = () => {
+        if (theme === 'light') {
+            setTheme('dark')
+        } else {
+            setTheme('light')
+        }
+    }
+
+    const toggleIcon = theme === 'light' ? "🌙" : "☀️"
+
 
     return (
         <nav className="flex flex-col gap-2 md:flex-row w-full items-center justify-between m-auto p-3 border-b border-green-500">
@@ -12,7 +23,12 @@ export const Navbar = () => {
                 {navLinks.map((link) => {
                     return <li key={link.label}><a className="p-2 inline-block text-gray-700 font-semibold hover:text-gray-400" href={link.href} >{link.label}</a></li>
                 })}
+                <button
+                    onClick={toggleTheme}
+                    className="cursor-pointer"
+                >{toggleIcon}</button>
             </ul>
+
         </nav>
     )
 }
