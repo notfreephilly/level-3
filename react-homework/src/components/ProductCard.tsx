@@ -1,16 +1,25 @@
 import type { Product } from "../types/product"
 
+export type ProductCardProps = {
+    product: Product;
+    isFavorite: boolean;
+    onToggleFavorite: () => void;
+}
 
-export const ProductCard = ({ product }: { product: Product }) => {
+
+export const ProductCard = ({ product, isFavorite, onToggleFavorite }: ProductCardProps) => {
     const { thumbnail, brand, title, price, rating, stock } = product
 
     // const inStock = stock > 10
     // const lowStock = stock < 10
 
+    const favoriteIcon = isFavorite ? "♥" : "♡"
+
     return (
         <>
             <div className="flex min-w-0 flex-col overflow-hidden rounded-lg bg-white dark:bg-gray-700 shadow-lg hover:scale-105">
                 <img src={thumbnail} alt={title} className="h-65 w-full bg-gray-100 dark:bg-gray-400 object-contain" />
+                <button onClick={onToggleFavorite}>{favoriteIcon}</button>
 
                 {/* Stock warning toggle */}
                 <div className="flex flex-1 flex-col gap-1 p-4">
