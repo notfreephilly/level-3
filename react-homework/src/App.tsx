@@ -13,19 +13,27 @@ function App() {
   // hook for search bar
   const [text, setText] = useState("")
 
-  // hook for theme toggle / using a union type
+  // state for theme toggle / using a union type
   const [theme, setTheme] = useState<"light" | "dark">("light")
 
   // state for favorites
   const [favorites, setFavorites] = useState<number[]>([])
 
-  // toggle favorites
+  /* 
+  * toggleFavorite description:
+  * - Flip one product's favorite status
+  * - If its ID is already in the favorites array, remove it
+  * - otherwise, add it
+  */
   const toggleFavorite = (id: number) => {
+    // get the most recent favorites array
     setFavorites((prev) => {
       if (prev.includes(id)) {
+        // remove the ID if it's already there
         return prev.filter((favoriteID) => id !== favoriteID)
       }
 
+      // copy existing IDs into new array, add id at the end
       return [...prev, id]
     })
   }
